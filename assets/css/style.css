@@ -1,0 +1,1166 @@
+/*
+==========================================
+Render Ofisim Calculator PRO v4
+==========================================
+*/
+
+:root{
+
+    --rofc-bg:#0f1117;
+    --rofc-surface:#171b24;
+    --rofc-surface-hover:#202633;
+
+    --rofc-border:#2d3444;
+
+    --rofc-primary:#d6b46b;
+    --rofc-primary-hover:#e7c981;
+
+    --rofc-text:#ffffff;
+    --rofc-text-soft:#aeb6c5;
+
+    --rofc-radius:18px;
+
+    --rofc-shadow:
+        0 10px 30px rgba(0,0,0,.30);
+
+    --rofc-transition:.25s ease;
+
+    --rofc-max-width:1260px;
+
+}
+
+/* RESET */
+
+#rofc-calculator,
+#rofc-calculator *{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+#rofc-calculator{
+
+    font-family:
+        Inter,
+        "Segoe UI",
+        sans-serif;
+
+    color:var(--rofc-text);
+
+}
+
+#rofc-calculator img{
+
+    max-width:100%;
+    display:block;
+
+}
+
+#rofc-calculator button{
+
+    font:inherit;
+    cursor:pointer;
+    border:none;
+    outline:none;
+
+}
+
+#rofc-calculator input{
+
+    font:inherit;
+
+}
+
+/* WRAPPER */
+
+.rofc-wrapper{
+
+    width:100%;
+
+    padding:70px 25px;
+
+    background:linear-gradient(
+        180deg,
+        #0f1117 0%,
+        #131824 100%
+    );
+
+}
+
+.rofc-container{
+
+    max-width:var(--rofc-max-width);
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        minmax(0,2fr)
+        430px;
+
+    gap:30px;
+
+    align-items:start;
+
+}
+
+.rofc-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    ggap:22px;
+
+}
+
+.rofc-right{
+
+    position:sticky;
+
+    top:30px;
+
+}
+/* ==========================================
+   LEFT SECTIONS
+========================================== */
+
+.rofc-card-section{
+
+    background:var(--rofc-surface);
+
+    border:1px solid var(--rofc-border);
+
+    border-radius:var(--rofc-radius);
+
+    padding:22px;
+
+    box-shadow:var(--rofc-shadow);
+
+    transition:var(--rofc-transition);
+
+}
+
+.rofc-card-section:hover{
+
+    border-color:var(--rofc-primary);
+
+}
+
+.rofc-step{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:20px;
+
+    margin-bottom:14px;
+
+}
+
+.rofc-step-number{
+
+    width:50px;
+
+    height:50px;
+
+    flex-shrink:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        var(--rofc-primary),
+        #b78b35
+    );
+
+    color:#111;
+
+    font-size:18px;
+
+    font-weight:700;
+
+}
+
+.rofc-step-header{
+
+    flex:1;
+
+}
+
+.rofc-step-header h2{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+    margin-bottom:8px;
+
+}
+
+.rofc-step-header p{
+
+    color:var(--rofc-text-soft);
+
+    font-size:15px;
+
+    line-height:1.7;
+
+}
+
+/* ==========================================
+   PROJECT GRID
+========================================== */
+
+.rofc-project-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:22px;
+
+}
+
+/* ==========================================
+   COMMON SPACING
+========================================== */
+
+.rofc-slider-box{
+
+    margin-top:10px;
+
+}
+
+.rofc-delivery-grid{
+
+    margin-top:10px;
+
+}
+/* ==========================================
+   PROJECT CARDS
+========================================== */
+
+.rofc-project-card{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:flex-start;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:18px;
+
+    min-height:160px;
+
+    background:linear-gradient(
+        180deg,
+        #1c222d 0%,
+        #171c26 100%
+    );
+
+    border:1px solid #2b3444;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    transition:
+        all .28s ease;
+
+}
+
+.rofc-project-card:hover{
+
+    transform:translateY(-6px);
+
+    border-color:var(--rofc-primary);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.35);
+
+}
+
+.rofc-project-card.active{
+
+    border-color:var(--rofc-primary);
+
+    background:linear-gradient(
+        180deg,
+        #252f42 0%,
+        #1b2230 100%
+    );
+
+    box-shadow:
+        0 0 0 1px rgba(214,180,107,.25),
+        0 25px 50px rgba(0,0,0,.40);
+
+}
+
+/* GOLD TOP BAR */
+
+.rofc-project-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:100%;
+
+    height:4px;
+
+    background:transparent;
+
+    transition:.25s;
+
+}
+
+.rofc-project-card.active::before{
+
+    background:linear-gradient(
+        90deg,
+        #d6b46b,
+        #f1d28d
+    );
+
+}
+
+/* ==========================================
+   ICON
+========================================== */
+
+.rofc-icon{
+
+    width:50px;
+
+    height:50px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    margin-top:4px;
+
+    margin-bottom:20px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.03);
+
+}
+
+.rofc-project-card:hover .rofc-icon{
+
+    background:rgba(214,180,107,.12);
+
+}
+
+.rofc-icon img{
+
+    width:28px;
+
+    height:28px;
+
+}
+
+/* ==========================================
+   TEXT
+========================================== */
+
+.rofc-project-card h3{
+
+    margin-bottom:12px;
+
+    font-size:16px;
+
+    font-weight:700;
+
+}
+
+.rofc-project-card p{
+
+    max-width:150px;
+
+    font-size:13px;
+
+    line-height:1.55;
+
+    color:var(--rofc-text-soft);
+
+}
+
+/* ACTIVE TEXT */
+
+.rofc-project-card.active h3{
+
+    color:var(--rofc-primary);
+
+}
+/* ==========================================
+   SLIDER BOX
+========================================== */
+
+.rofc-slider-box{
+
+    padding:12px 4px 4px;
+
+}
+
+.rofc-slider-value{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    margin-bottom:24px;
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:var(--rofc-primary);
+
+}
+
+.rofc-slider-value span:last-child{
+
+    font-size:18px;
+
+    color:var(--rofc-text-soft);
+
+    font-weight:500;
+
+}
+
+/* ==========================================
+   RANGE INPUT
+========================================== */
+
+.rofc-slider-box input[type="range"]{
+
+    -webkit-appearance:none;
+    appearance:none;
+
+    width:100%;
+
+    height:8px;
+
+    border-radius:20px;
+
+    background:#2a3242;
+
+    outline:none;
+
+    cursor:pointer;
+
+}
+
+/* Chrome */
+
+.rofc-slider-box input[type="range"]::-webkit-slider-runnable-track{
+
+    height:8px;
+
+    background:#2a3242;
+
+    border-radius:20px;
+
+}
+
+.rofc-slider-box input[type="range"]::-webkit-slider-thumb{
+
+    -webkit-appearance:none;
+
+    appearance:none;
+
+    width:24px;
+
+    height:24px;
+
+    border-radius:50%;
+
+    background:var(--rofc-primary);
+
+    border:4px solid #ffffff;
+
+    margin-top:-8px;
+
+    transition:.25s;
+
+    box-shadow:
+        0 0 0 0 rgba(214,180,107,.45);
+
+}
+
+.rofc-slider-box input[type="range"]::-webkit-slider-thumb:hover{
+
+    transform:scale(1.12);
+
+    box-shadow:
+        0 0 0 10px rgba(214,180,107,.18);
+
+}
+
+/* Firefox */
+
+.rofc-slider-box input[type="range"]::-moz-range-track{
+
+    height:8px;
+
+    background:#2a3242;
+
+    border-radius:20px;
+
+}
+
+.rofc-slider-box input[type="range"]::-moz-range-thumb{
+
+    width:24px;
+
+    height:24px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:var(--rofc-primary);
+
+    transition:.25s;
+
+}
+
+/* ==========================================
+   VALUE ANIMATION
+========================================== */
+
+#rofcAreaValue,
+#rofcImageValue{
+
+    transition:.20s ease;
+
+}
+/* ==========================================
+   DELIVERY BUTTONS
+========================================== */
+
+.rofc-delivery-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:18px;
+
+}
+
+.rofc-delivery-btn{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    min-height:110px;
+
+    background:#1b2230;
+
+    border:1px solid var(--rofc-border);
+
+    border-radius:18px;
+
+    color:#fff;
+
+    transition:var(--rofc-transition);
+
+}
+
+.rofc-delivery-btn span{
+
+    font-size:14px;
+
+    color:var(--rofc-text-soft);
+
+}
+
+.rofc-delivery-btn:hover{
+
+    transform:translateY(-4px);
+
+    border-color:var(--rofc-primary);
+
+    background:#232c3d;
+
+}
+
+.rofc-delivery-btn.active{
+
+    background:linear-gradient(
+        180deg,
+        #2b3649,
+        #202938
+    );
+
+    border-color:var(--rofc-primary);
+
+    color:var(--rofc-primary);
+
+}
+
+/* ==========================================
+   RIGHT PANEL
+========================================== */
+
+.rofc-summary{
+
+    background:var(--rofc-surface);
+
+    border:1px solid var(--rofc-border);
+
+    border-radius:22px;
+
+    padding:34px;
+
+    box-shadow:var(--rofc-shadow);
+
+}
+
+.rofc-summary h3{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    margin-bottom:28px;
+
+}
+
+/* ==========================================
+   TOTAL PRICE
+========================================== */
+
+.rofc-total{
+
+    display:flex;
+
+    align-items:flex-end;
+
+    justify-content:center;
+
+    gap:8px;
+
+    margin-bottom:34px;
+
+}
+
+.rofc-total .currency{
+
+    font-size:28px;
+
+    color:var(--rofc-primary);
+
+    font-weight:700;
+
+}
+
+#rofcTotalPrice{
+
+    font-size:54px;
+
+    line-height:1;
+
+    font-weight:800;
+
+    color:var(--rofc-primary);
+
+}
+/* ==========================================
+   SUMMARY TABLE
+========================================== */
+
+.rofc-summary-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-bottom:28px;
+
+}
+
+.rofc-summary-table tr{
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+
+}
+
+.rofc-summary-table tr:last-child{
+
+    border-bottom:none;
+
+}
+
+.rofc-summary-table td{
+
+    padding:14px 0;
+
+    font-size:13px;
+
+}
+
+.rofc-summary-table td:first-child{
+
+    color:var(--rofc-text-soft);
+
+    font-weight:500;
+
+}
+
+.rofc-summary-table td:last-child{
+
+    text-align:right;
+
+    font-weight:700;
+
+    color:#ffffff;
+
+}
+
+/* ==========================================
+   DIVIDER
+========================================== */
+
+.rofc-summary-divider{
+
+    width:100%;
+
+    height:1px;
+
+    background:rgba(255,255,255,.08);
+
+    margin:28px 0;
+
+}
+
+/* ==========================================
+   WHATSAPP BUTTON
+========================================== */
+
+.rofc-whatsapp-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:100%;
+
+    min-height:58px;
+
+    border-radius:16px;
+
+    background:linear-gradient(
+        135deg,
+        #25D366,
+        #1ebe5d
+    );
+
+    color:#ffffff;
+
+    text-decoration:none;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    transition:all .25s ease;
+
+    box-shadow:
+        0 12px 30px rgba(37,211,102,.25);
+
+}
+
+.rofc-whatsapp-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 18px 40px rgba(37,211,102,.35);
+
+}
+
+.rofc-whatsapp-btn:active{
+
+    transform:translateY(0);
+
+}
+
+/* ==========================================
+   PRICE ANIMATION
+========================================== */
+
+#rofcTotalPrice{
+
+    transition:
+        color .25s ease,
+        transform .20s ease;
+
+}
+
+.rofc-price-update{
+
+    transform:scale(1.05);
+
+}
+/* ==========================================
+   GLOBAL ANIMATIONS
+========================================== */
+
+.rofc-card-section,
+.rofc-project-card,
+.rofc-delivery-btn,
+.rofc-summary{
+
+    transition:
+        all .28s ease;
+
+}
+
+/* ==========================================
+   ACTIVE STATES
+========================================== */
+
+.rofc-project-card.active{
+
+    transform:translateY(-4px);
+
+}
+
+.rofc-delivery-btn.active{
+
+    transform:translateY(-2px);
+
+}
+
+/* ==========================================
+   INPUT FOCUS
+========================================== */
+
+.rofc-slider-box input[type="range"]:focus{
+
+    outline:none;
+
+}
+
+.rofc-slider-box input[type="range"]:focus::-webkit-slider-thumb{
+
+    box-shadow:
+        0 0 0 12px rgba(214,180,107,.15);
+
+}
+
+.rofc-slider-box input[type="range"]:focus::-moz-range-thumb{
+
+    box-shadow:
+        0 0 0 12px rgba(214,180,107,.15);
+
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+#rofc-calculator ::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+#rofc-calculator ::-webkit-scrollbar-track{
+
+    background:#151922;
+
+}
+
+#rofc-calculator ::-webkit-scrollbar-thumb{
+
+    background:#3a4357;
+
+    border-radius:20px;
+
+}
+
+#rofc-calculator ::-webkit-scrollbar-thumb:hover{
+
+    background:var(--rofc-primary);
+
+}
+
+/* ==========================================
+   SELECTION
+========================================== */
+
+#rofc-calculator ::selection{
+
+    background:var(--rofc-primary);
+
+    color:#111;
+
+}
+
+/* ==========================================
+   FADE ANIMATION
+========================================== */
+
+@keyframes rofcFadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.rofc-card-section{
+
+    animation:rofcFadeUp .45s ease;
+
+}
+
+/* ==========================================
+   HOVER EFFECTS
+========================================== */
+
+.rofc-project-card:hover h3{
+
+    color:var(--rofc-primary);
+
+}
+
+.rofc-summary:hover{
+
+    border-color:var(--rofc-primary);
+
+}
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width:1200px){
+
+    .rofc-container{
+
+        grid-template-columns:1fr;
+
+        gap:35px;
+
+    }
+
+    .rofc-right{
+
+        position:relative;
+
+        top:auto;
+
+    }
+
+}
+
+/* ==========================================
+   TABLET SMALL
+========================================== */
+
+@media (max-width:992px){
+
+    .rofc-project-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .rofc-delivery-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .rofc-card-section{
+
+        padding:22px;
+
+    }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width:768px){
+
+    .rofc-wrapper{
+
+        padding:40px 16px;
+
+    }
+
+    .rofc-project-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .rofc-step{
+
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+    .rofc-step-number{
+
+        width:48px;
+
+        height:48px;
+
+        font-size:18px;
+
+    }
+
+    .rofc-step-header h2{
+
+        font-size:20px;
+
+    }
+
+    .rofc-slider-value{
+
+        font-size:28px;
+
+    }
+
+    #rofcTotalPrice{
+
+        font-size:42px;
+
+    }
+
+    .rofc-summary{
+
+        padding:26px;
+
+    }
+
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width:480px){
+
+    .rofc-card-section{
+
+        padding:22px;
+
+    }
+
+    .rofc-project-card{
+
+        min-height:165px;
+
+        padding:24px;
+
+    }
+
+    .rofc-icon{
+
+        width:68px;
+
+        height:68px;
+
+    }
+
+    .rofc-icon img{
+
+        width:36px;
+
+        height:36px;
+
+    }
+
+    .rofc-project-card h3{
+
+        font-size:20px;
+
+    }
+
+    .rofc-slider-value{
+
+        font-size:24px;
+
+    }
+
+    #rofcTotalPrice{
+
+        font-size:36px;
+
+    }
+
+    .rofc-whatsapp-btn{
+
+        min-height:54px;
+
+        font-size:16px;
+
+    }
+
+}
